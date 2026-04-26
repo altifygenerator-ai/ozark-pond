@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07100f;
+  --foreground: #f3f4ed;
+
+  --accent: #9fb86f;
+  --accent-dark: #6f8448;
+
+  --muted: #10201e;
+  --muted-light: #172c29;
+
+  --border: #29413c;
+  --water: #1f6f78;
+}
+
+/* 🌐 Base Reset */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+}
+
+/* 📦 Layout Helpers */
+.container {
+  @apply max-w-6xl mx-auto px-6;
+}
+
+/* 🧱 Sections */
+.section {
+  @apply py-20;
+}
+
+/* 🏷️ Headings */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+h1 {
+  @apply text-4xl md:text-6xl font-semibold leading-tight;
+}
+
+h2 {
+  @apply text-3xl md:text-5xl font-semibold leading-tight;
+}
+
+h3 {
+  @apply text-xl md:text-2xl font-semibold;
+}
+
+/* 📄 Paragraphs */
+p {
+  @apply text-base md:text-lg leading-relaxed;
+  color: #c8d0c6;
+}
+
+/* 🔘 Buttons */
+.btn-primary {
+  background-color: var(--accent);
+  color: #07100f;
+  @apply inline-flex items-center justify-center px-6 py-3 font-bold rounded-md transition-all duration-200;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+  color: white;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-md transition-all duration-200;
+}
+
+.btn-secondary:hover {
+  background-color: var(--muted-light);
+}
+
+/* 🧩 Cards */
+.card {
+  background: linear-gradient(180deg, var(--muted-light), var(--muted));
+  border: 1px solid var(--border);
+  @apply p-6 rounded-xl transition-all duration-300;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* 🖼️ Images */
+img {
+  border-radius: 0.75rem;
+}
+
+/* 🧾 Forms */
+input,
+textarea {
+  background-color: #0b1816;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  @apply w-full rounded-md px-4 py-3 outline-none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* ✨ Subtle animation helpers */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+}
